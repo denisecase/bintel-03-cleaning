@@ -30,9 +30,9 @@ OBS:
 from pathlib import Path
 from typing import Final
 
-from datafun_toolkit.logger import log_path
 import matplotlib.pyplot as plt
 import pandas as pd
+from privacy_logger.logger import log_path
 
 from bizintel.utils_data import (
     load_data,

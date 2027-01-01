@@ -1,19 +1,29 @@
 // ============================================================
-// .vscode/settings.json
+// SHARED STANDARD: DO NOT EDIT WITHOUT EXPLICIT AUTHORIZATION
+// SOURCE: https://github.com/pup-pack/templates
 // ============================================================
-// Updated 2026-06-28
-// NOTE: Comments are not allowed in standard JSON files,
-// but Microsoft allows them in their .vscode config files.
+// .vscode/settings.json (ALL-PY-SRC-REPOS)
+// REQ: To keep local changes, add CUSTOM to the line above.
+//      pup-up will then skip updates to this file.
+// ============================================================
+// Updated: 2026-12-31
+//
+// WHY: Share formatting tools without changing each person's environment.
+// REQ: Shared settings MUST NOT modify Python environments, terminals,
+//      execution commands, or other unrelated development behavior.
+// OBS: Files are not formatted automatically on save; format when needed.
+// OBS: Extends the ALL-REPOS settings with the Python formatter (Ruff)
+//      and the GitHub workflow schema for YAML validation.
+// OBS: Every formatter listed is recommended in extensions.json;
+//      VS Code's built-in JSON and JSONC formatters need no installation.
+// OBS: Language-specific formatter settings are listed alphabetically.
+// ============================================================
 {
+  // WHY: Avoid automatic file changes on save; format explicitly when intended.
   "editor.formatOnSave": false,
-  // WHY: Tell VS Code to use this repo's isolated uv environment.
-  // CROSS-PLATFORM: Point to the .venv folder, not an OS-specific executable.
-  // OBS: uv creates .venv when we run uv sync.
-  // OBS: This helps prevent VS Code from guessing Homebrew Python,
-  // Apple Python, Windows Store Python, system Python, or another local interpreter.
-  "python.defaultInterpreterPath": "${workspaceFolder}/.venv",
-  "[python]": {
-    "editor.defaultFormatter": "charliermarsh.ruff"
+
+  "[github-actions-workflow]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml"
   },
   "[json]": {
     "editor.defaultFormatter": "vscode.json-language-features"
@@ -22,18 +32,19 @@
     "editor.defaultFormatter": "vscode.json-language-features"
   },
   "[markdown]": {
-    // 2026-04 changed to prettier for markdown files (e.g., README.md)
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
-  "[yaml]": {
-    "editor.defaultFormatter": "redhat.vscode-yaml"
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff"
   },
   "[toml]": {
     "editor.defaultFormatter": "tamasfe.even-better-toml"
   },
-  "[github-actions-workflow]": {
+  "[yaml]": {
     "editor.defaultFormatter": "redhat.vscode-yaml"
   },
+
+  // WHY: Validate GitHub Actions workflow files against the official schema.
   "yaml.schemas": {
     "https://json.schemastore.org/github-workflow.json": [
       ".github/workflows/*.yml",

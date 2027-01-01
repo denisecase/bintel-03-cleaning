@@ -1,53 +1,66 @@
 # ============================================================
-# .github/workflows/links.yml (ALL-REPOS)
+# SHARED STANDARD SOURCE: https://github.com/pup-pack/templates
 # ============================================================
-# Updated: 2026-06-27
-
-# WHY: Automated link checking.
-# OBS: Behavior is configured in .github/lychee.toml in this repository.
-# OBS: Runs monthly on schedule; manual trigger also available.
+# .github/workflows/links.yml (ALL-REPOS)
+# REQ: To keep local changes, add CUSTOM to the line above.
+#      pup-up will then skip updates to this file.
+# ============================================================
+# Updated: 2026-12-31
+#
+# WHY: Detect broken links in repository files automatically.
+# OBS: Uses PUP Link Checker defaults unless this repository
+#      provides its own .github/lychee.toml.
+# SEE: https://github.com/marketplace/actions/pup-link-checker
+#
+# ============================================================
+# === ACTIONS TAB NAME FOR THIS WORKFLOW ===
+# ============================================================
 
 name: Check Links
 
+# ============================================================
+# === TRIGGER ON ===
+# ============================================================
+
 on:
   pull_request: # WHY: Validates PR links before merge.
-  push:
-    branches: [main]  # WHY: Validate on every push to GitHub branch `main`.
-  schedule:
-    - cron: "0 6 1 * *" # WHY: Runs monthly on the 1st.
+  schedule: # WHY: Runs monthly on the 4th.
+    - cron: "0 6 4 * *"
   workflow_call: # WHY: Allow this workflow to be called by other workflows if needed.
   workflow_dispatch: # WHY: Manual trigger - always available.
 
+# ============================================================
+# === PERMISSIONS/CONCURRENCY/ENVIRONMENT ===
+# ============================================================
+
+permissions:
+  contents: read
+
 concurrency:
-  # WHY: Prevent multiple simultaneous link checks on same ref
+  # WHY: Prevent multiple simultaneous link checks on the same ref.
   group: links-${{ github.ref || github.run_id }}
   cancel-in-progress: true
 
-permissions:
-  contents: read # WHY: Needed to checkout code.
+# ============================================================
+# === JOBS ===
+# ============================================================
 
 jobs:
+
+  # ============================================================
+  # === ONE JOB: LYCHEE LINK CHECKS ===
+  # ============================================================
+
   lychee:
-    name: Link checks
+    name: lychee link checks
     runs-on: ubuntu-latest # WHY: Stable runner for lychee-action + bash steps.
     timeout-minutes: 10 # WHY: Prevent hanging jobs.
 
     steps:
 
-      # === ASSEMBLE ===
+      # ============================================================
+      # === ONE JOB STEP: RUN LINK CHECKER ===
+      # ============================================================
 
-      - name: A1) Checkout repository code
-        uses: actions/checkout@v7
-        # WHY: Required so Lychee can inspect repository files.
-
-      # === BASIC CHECKS ===
-
-      - name: B1) Run Lychee link checker
-        uses: lycheeverse/lychee-action@v2.8.0
-        with:
-          args: >
-            --config .github/lychee.toml
-            './**/*.md'
-            './**/*.html'
-            './**/*.yml'
-            './**/*.yaml'
+      - name: A1) Run pup link checker
+        uses: pup-pack/link-checker@a540156d5df190d14315b94fbc0666f10f505f94c9f20790ba573f57d48ae4ea # v0.1.0

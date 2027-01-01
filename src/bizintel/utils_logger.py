@@ -4,7 +4,7 @@ WHY: One place to configure logging for the entire project.
 Import LOG and log_header from here in every module.
 """
 
-from datafun_toolkit.logger import get_logger, log_header
+from privacy_logger.logger import get_logger, log_header
 
 __all__ = ["get_logger", "log_header"]
 
