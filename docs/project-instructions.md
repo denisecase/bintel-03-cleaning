@@ -4,20 +4,15 @@ Use with the [EPIC Workflows](https://professional-analytics.github.io/epic/).
 
 ## Perform a First Technical Modification
 
-Copy `src/bizintel/data_prep_case.py` and
-rename your copy `src/bizintel/data_prep_yourname.py`.
-Use your name or any professional alias, in lowercase with underscores.
-For full credit, include it in the name of each code file you create.
+Open `src/bizintel/data_prep_case.py`.
 
-Make one small change in your copy. Suggestions:
+Make one small change. Suggestions:
 
 - Decide what to do with the `South-West` region:
   split it, map it to the nearest region, or keep it.
 - Decide how to handle missing `CampaignID` values in sales.
 - Decide whether a sale amount of 0 is valid.
 - Save the rejected sales rows to a separate file for review.
-
-Keep the example files so the original project still runs.
 
 ## Implement a Custom Project (Using These Techniques)
 

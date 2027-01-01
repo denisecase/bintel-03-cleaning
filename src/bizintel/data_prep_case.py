@@ -47,9 +47,9 @@ Terminal command to run this file from the root project folder:
 uv run python -m bizintel.data_prep_case
 
 OBS:
-  Don't edit this file - it should remain a working example.
-  Copy it, rename it with your alias, and modify your copy.
-  If you do, include your command to run it in the docstring above and in README.md.
+  This file is part of the working example project.
+  First, run and understand the example as provided.
+  When you take ownership of the project, adapt this file to your new problem.
 """
 
 # === DECLARE IMPORTS (bring in free code from elsewhere) ===
@@ -136,7 +136,7 @@ def prepare_customers(df: pd.DataFrame) -> pd.DataFrame:
 
     # Call the unique() method and tolist() method chained together
     # to get unique region values after normalization and assign them to a list named regions.
-    # You can modify your copy to chain more functions together.
+    # You can modify this to chain more functions together.
     # This example is designed for teaching and clarity not production.
     regions: list[str] = df["Region"].unique().tolist()
 
@@ -148,7 +148,7 @@ def prepare_customers(df: pd.DataFrame) -> pd.DataFrame:
     LOG.info(f"  Regions after normalization: {regions_sorted}")
 
     # NOTE: 'South-West' does not match any standard region.
-    # In your copy of the data prep logic, you can
+    # In your data prep logic, you can
     # split into South and West,
     # or map to nearest region,
     # or keep as its own region.

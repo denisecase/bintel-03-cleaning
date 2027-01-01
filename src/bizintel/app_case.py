@@ -20,9 +20,9 @@ Terminal command to run this file from the root project folder:
 uv run python -m bizintel.app_case
 
 OBS:
-  Don't edit this file - it should remain a working example.
-  Copy it, rename it with your alias, and modify your copy.
-  If you do, include your command to run it in the docstring above and in README.md.
+  This file is part of the working example project.
+  First, run and understand the example as provided.
+  When you take ownership of the project, adapt this file to your new problem.
 """
 
 # === DECLARE IMPORTS (bring in free code from elsewhere) ===

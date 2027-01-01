@@ -44,9 +44,16 @@ Briefly explain.
 
 Describe your custom data cleaning and preparation work.
 
-### Basis and Data
+Complete the sections that fit this project.
+Leave the others for later.
 
-Describe the raw data you started with.
+### Business Goal
+
+Replace this with the business question and who needs the answer.
+
+### Data
+
+Replace this with a description of your data.
 
 Include:
 
@@ -54,7 +61,9 @@ Include:
 - Which issues you chose to address and which you deferred
 - Any important assumptions about what counts as valid data
 
-### Cleaning Approach
+### Cleaning
+
+Replace this with the problems you found and how you handled them.
 
 Describe the ETVL preparation steps you implemented.
 
@@ -64,8 +73,6 @@ Include:
 - What custom cleaning logic you added beyond the example
 - How you verified the data was clean before saving
 
-### Before and After
-
 Describe the impact of your cleaning work.
 
 Include:
@@ -74,9 +81,25 @@ Include:
 - What the data looked like before and after (use screenshots or log output)
 - Whether any cleaning decisions were judgment calls and why you made them
 
-### Summary
+### Warehouse
 
-Summarize your custom cleaning work.
+Replace this with your fact table, dimension tables, and keys.
+
+### Analysis
+
+Replace this with how you sliced, diced, or drilled into the data.
+
+### Findings
+
+Replace this with what you found. Include a chart.
+
+### Recommendation
+
+Replace this with the action you recommend and why.
+
+### Reflection
+
+Replace this with what you learned.
 
 Include:
 
